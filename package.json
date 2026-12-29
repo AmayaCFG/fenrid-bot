@@ -1,0 +1,55 @@
+{
+  "name": "fenrid-bot",
+  "version": "0.1.0",
+  "description": "A Discord-style account & bot API for fenrid.com, reverse-engineered from the shipped web client: realtime gateway, full REST surface, and end-to-end-encrypted DMs. Self-bot use only, within Fenrid's rate limits and rules.",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "ping": "node examples/ping-bot.js",
+    "listen": "node examples/listen.js",
+    "selfnote": "node examples/dm-selfnote.js",
+    "dm-send": "node examples/dm-send.js",
+    "dm-file": "node examples/dm-file.js",
+    "gateway-debug": "node examples/gateway-debug.js",
+    "test": "node test/dm.roundtrip.test.js && node test/channelMembers.test.js",
+    "test:dm": "node test/dm.roundtrip.test.js",
+    "test:channelmembers": "node test/channelMembers.test.js",
+    "check": "node --check src/index.js && node --check src/rest.js && node --check src/gateway.js && node --check src/client.js && node --check src/constants.js && node --check src/dm.js",
+    "typecheck": "tsc --noEmit --skipLibCheck --strict src/index.d.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.9.0",
+    "@noble/hashes": "^1.8.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "fenrid",
+    "bot",
+    "selfbot",
+    "chat",
+    "api",
+    "gateway",
+    "e2ee",
+    "websocket"
+  ],
+  "license": "MIT"
+}
